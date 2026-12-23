@@ -125,7 +125,7 @@ export default function ProfilePage() {
           </Link>
           <nav className="hidden md:flex items-center space-x-6">
             <Link href="/scanner" className="text-gray-300 hover:text-red-400 transition-colors duration-300">
-              Scanner
+              Planner
             </Link>
             <Link href="/community" className="text-gray-300 hover:text-red-400 transition-colors duration-300">
               Community
@@ -292,7 +292,7 @@ export default function ProfilePage() {
                       <div>
                         <CardTitle className="text-white text-xl">Your Vehicles</CardTitle>
                         <CardDescription className="text-gray-400">
-                          Manage your registered vehicles for faster assessments
+                          Manage your registered vehicles for your claim planner
                         </CardDescription>
                       </div>
                     </div>
@@ -598,7 +598,7 @@ export default function ProfilePage() {
                   <Button className="w-full bg-red-600 hover:bg-red-700 text-white" asChild>
                     <Link href="/scanner">
                       <Car className="h-4 w-4 mr-2" />
-                      Scan Vehicle Damage
+                      Open claim planner
                     </Link>
                   </Button>
                   <Button
@@ -606,34 +606,11 @@ export default function ProfilePage() {
                     className="w-full border-red-500/30 text-red-300 hover:bg-red-500/10"
                     asChild
                   >
-                    <Link href="/community">View Community Claims</Link>
-                  </Button>
-                  <Button variant="outline" className="w-full border-red-500/30 text-red-300 hover:bg-red-500/10">
-                    Download Reports
+                    <Link href="/community">View claim examples</Link>
                   </Button>
                 </CardContent>
               </Card>
 
-              {/* Account Stats */}
-              <Card className="bg-black/40 border-red-500/20 backdrop-blur-xl shadow-2xl shadow-red-500/10">
-                <CardHeader>
-                  <CardTitle className="text-white text-lg">Account Stats</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Scans Completed</span>
-                    <span className="text-white font-semibold">12</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Total Saved</span>
-                    <span className="text-green-400 font-semibold">$3,240</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Member Since</span>
-                    <span className="text-white font-semibold">Jan 2024</span>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           </div>
         </div>

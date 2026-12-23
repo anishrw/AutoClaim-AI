@@ -178,8 +178,8 @@ export default function SignUpPage() {
             </CardTitle>
             <CardDescription className="text-gray-400 text-lg">
               {currentStep === 1
-                ? "Create your account for professional vehicle damage assessment"
-                : "Add your vehicles for faster damage assessments"}
+                ? "Create an account to keep your vehicles together"
+                : "Add your vehicles for your claim planner"}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -435,7 +435,7 @@ export default function SignUpPage() {
                   <div className="bg-black/20 border border-red-500/20 rounded-lg p-4">
                     <p className="text-gray-300 text-sm">
                       <strong>Note:</strong> You can skip this step and add vehicles later from your profile. Adding
-                      vehicles now will make future damage assessments faster.
+                      vehicles now lets you select them in the planner.
                     </p>
                   </div>
                 </div>
@@ -514,15 +514,12 @@ export default function SignUpPage() {
         {/* Features List - Only on step 2 */}
         {currentStep === 2 && (
           <div className="mt-8 bg-black/20 border border-red-500/20 rounded-xl p-6 backdrop-blur-xl">
-            <h3 className="text-white font-semibold mb-4">What you get with AutoClaim:</h3>
+            <h3 className="text-white font-semibold mb-4">What you get with AutoClaim</h3>
             <div className="space-y-3">
               {[
-                "AI-powered damage detection and analysis",
-                "Instant repair cost estimates",
-                "Insurance payout calculations",
-                "Professional assessment reports",
-                "Community insights and experiences",
-                "24/7 access to your damage history",
+                "Saved vehicle choices",
+                "A downloadable claim checklist",
+                "Repair quote and deductible comparison",
               ].map((feature, index) => (
                 <div key={index} className="flex items-center space-x-3">
                   <div className="flex-shrink-0 w-5 h-5 bg-red-500/20 rounded-full flex items-center justify-center">

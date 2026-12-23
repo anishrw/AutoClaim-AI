@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Heart, MessageCircle, Share2, TrendingUp, Car, DollarSign, Shield } from "lucide-react"
+import { Heart, Car, DollarSign, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -309,6 +309,7 @@ export default function CommunityPage() {
 
   const filteredPosts = posts.filter((post) => {
     const matchesSearch =
+      post.damage.type.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.vehicle.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.vehicle.model.toLowerCase().includes(searchTerm.toLowerCase())
@@ -330,10 +331,9 @@ export default function CommunityPage() {
             <span className="text-xl font-bold text-white">AutoClaim</span>
           </Link>
           <div className="flex items-center space-x-4">
-            <Button variant="outline" className="text-white hover:bg-red-600 hover:text-white" asChild>
-              <Link href="/scanner">Scan Damage</Link>
+            <Button variant="outline" className="bg-transparent text-white hover:bg-red-600 hover:text-white" asChild>
+              <Link href="/scanner">Plan a claim</Link>
             </Button>
-            <Button className="bg-red-600 hover:bg-red-700 text-white">Share Your Claim</Button>
           </div>
         </div>
       </header>
@@ -342,45 +342,8 @@ export default function CommunityPage() {
         <div className="max-w-4xl mx-auto">
           {/* Page Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2 text-white">Community Claims</h1>
-            <p className="text-gray-400">See real damage assessments and insurance payouts from other drivers</p>
-          </div>
-
-          {/* Stats Cards */}
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card className="bg-black/40 border-red-500/20 backdrop-blur-xl text-white">
-              <CardContent className="p-6">
-                <div className="flex items-center">
-                  <TrendingUp className="h-8 w-8 text-green-600 mr-3" />
-                  <div>
-                    <div className="text-2xl font-bold">$2.3M</div>
-                    <div className="text-sm text-gray-300">Total Claims Shared</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="bg-black/40 border-red-500/20 backdrop-blur-xl text-white">
-              <CardContent className="p-6">
-                <div className="flex items-center">
-                  <DollarSign className="h-8 w-8 text-red-600 mr-3" />
-                  <div>
-                    <div className="text-2xl font-bold">94%</div>
-                    <div className="text-sm text-gray-300">Accuracy Rate</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="bg-black/40 border-red-500/20 backdrop-blur-xl text-white">
-              <CardContent className="p-6">
-                <div className="flex items-center">
-                  <Car className="h-8 w-8 text-purple-600 mr-3" />
-                  <div>
-                    <div className="text-2xl font-bold">15K+</div>
-                    <div className="text-sm text-gray-300">Claims Analyzed</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <h1 className="text-3xl font-bold mb-2 text-white">Claim examples</h1>
+            <p className="text-gray-400">Fictional scenarios for practice. These numbers do not predict your costs or coverage.</p>
           </div>
 
           {/* Filters */}
@@ -405,6 +368,7 @@ export default function CommunityPage() {
 
           {/* Posts */}
           <div className="space-y-6">
+            {!filteredPosts.length && <p role="status" className="text-white">No examples match. Try a different search or filter.</p>}
             {filteredPosts.map((post) => (
               <Card key={post.id} className="overflow-hidden bg-black/40 border-red-500/20 backdrop-blur-xl text-white">
                 <CardHeader>
@@ -450,15 +414,6 @@ export default function CommunityPage() {
                     </p>
                   </div>
 
-                  {/* Images */}
-                  <div className="mb-4">
-                    <img
-                      src={post.images[0] || "/placeholder.svg"}
-                      alt="Damage"
-                      className="w-full h-48 object-cover rounded-lg"
-                    />
-                  </div>
-
                   {/* Description */}
                   <p className="text-gray-300 mb-4">{post.description}</p>
 
@@ -496,26 +451,12 @@ export default function CommunityPage() {
                       <Heart className={`mr-1 h-4 w-4 ${post.isLiked ? "fill-current" : ""}`} />
                       {post.likes}
                     </Button>
-                    <Button variant="ghost" size="sm" className="hover:bg-red-600/20">
-                      <MessageCircle className="mr-1 h-4 w-4" />
-                      {post.comments}
-                    </Button>
-                    <Button variant="ghost" size="sm" className="hover:bg-red-600/20">
-                      <Share2 className="mr-1 h-4 w-4" />
-                      Share
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          {/* Load More */}
-          <div className="text-center mt-8">
-            <Button variant="outline" className="text-white hover:bg-red-600 hover:text-white">
-              Load More Posts
-            </Button>
-          </div>
         </div>
       </div>
     </div>

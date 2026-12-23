@@ -17,7 +17,6 @@ export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
 
@@ -43,11 +42,6 @@ export default function SignInPage() {
     }
   }
 
-  // Demo credentials helper
-  const fillDemoCredentials = () => {
-    setEmail("john.doe@example.com")
-    setPassword("password123")
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-red-900 to-black relative overflow-hidden flex items-center justify-center">
@@ -82,29 +76,11 @@ export default function SignInPage() {
             </div>
             <CardTitle className="text-3xl font-bold text-white mb-2">Welcome Back</CardTitle>
             <CardDescription className="text-gray-400 text-lg">
-              Sign in to access your professional damage assessments
+              Sign in to access your saved vehicles
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {/* Demo Credentials Banner */}
-            <div className="mb-6 p-4 bg-blue-900/20 border border-blue-500/20 rounded-lg">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-blue-300 text-sm font-medium">Demo Account</p>
-                  <p className="text-blue-200 text-xs">john.doe@example.com</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={fillDemoCredentials}
-                  className="border-blue-500/30 text-blue-300 hover:bg-blue-500/10"
-                >
-                  Use Demo
-                </Button>
-              </div>
-            </div>
-
+            <Link className="block mb-6 text-red-200 underline" href="/scanner">Continue without an account</Link>
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
                 <div className="p-4 bg-red-900/20 border border-red-500/20 rounded-lg">
@@ -154,26 +130,6 @@ export default function SignInPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="remember"
-                    checked={rememberMe}
-                    onCheckedChange={(checked) => setRememberMe(checked as boolean)}
-                    className="border-red-500/30 data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600"
-                    disabled={isLoading}
-                  />
-                  <Label htmlFor="remember" className="text-gray-300 text-sm">
-                    Remember me
-                  </Label>
-                </div>
-                <Link
-                  href="/auth/forgot-password"
-                  className="text-red-400 hover:text-red-300 text-sm transition-colors"
-                >
-                  Forgot password?
-                </Link>
-              </div>
 
               <Button
                 type="submit"
@@ -203,56 +159,9 @@ export default function SignInPage() {
               </div>
             </div>
 
-            {/* Social Login Options */}
-            <div className="mt-6">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-red-500/20"></div>
-                </div>
-                <div className="relative flex justify-center text-sm">
-                  <span className="px-4 bg-black/40 text-gray-400">Or continue with</span>
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <Button variant="outline" className="border-red-500/30 text-gray-300 hover:bg-red-500/10">
-                  Google
-                </Button>
-                <Button variant="outline" className="border-red-500/30 text-gray-300 hover:bg-red-500/10">
-                  Microsoft
-                </Button>
-              </div>
-            </div>
           </CardContent>
         </Card>
 
-        {/* Trust Indicators */}
-        <div className="mt-8 text-center">
-          <div className="flex items-center justify-center space-x-6 text-gray-400 text-sm">
-            <div className="flex items-center space-x-2">
-              <Shield className="h-4 w-4 text-red-400" />
-              <span>Enterprise Security</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Sparkles className="h-4 w-4 text-red-400" />
-              <span>AI-Powered</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Additional Demo Users */}
-        <div className="mt-6 p-4 bg-black/20 border border-red-500/20 rounded-lg">
-          <h4 className="text-white font-medium mb-3">Demo Accounts:</h4>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between items-center">
-              <span className="text-gray-300">john.doe@example.com</span>
-              <span className="text-gray-400">password123</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-gray-300">jane.smith@example.com</span>
-              <span className="text-gray-400">password123</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   )
