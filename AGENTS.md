@@ -29,3 +29,5 @@ Apply these defaults whenever I ask you to write or modify code, across projects
 - Next.js App Router pages live in app. The entry point is app/page.tsx and the driver workflow lives at /scanner.
 - components/ui contains shared controls. Account state is in contexts/auth-context.tsx with Firebase setup in lib/firebase.ts. Community posts include fixtures.
 - Keep incident details and photos in the browser. Never present simulated damage, coverage or claim decisions as real results. Keep credentials and generated output out of Git.
+- lib/claims contains pure money, report and photo validation functions. components/claims owns the cost breakdown, local previews and shared navigation. app/scanner/page.tsx owns the temporary plan and app/globals.css contains its print rules.
+- The analysis API returns HTTP 410. Do not restore simulated payouts. Legacy experiments are separate from the live planner. tests/plan.test.mjs covers the domain and tests/browser.test.cjs exercises Chrome and the API. See README.md for commands.

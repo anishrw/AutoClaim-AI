@@ -1,122 +1,36 @@
 # AutoClaim AI
 
-🧠 AutoClaim AI — Risk Scoring & Payout Optimization System
+AutoClaim helps drivers prepare for an insurance call. Open the planner without signing in, collect incident details and photos, and compare a repair quote with a policy deductible. Download notes as text or use the print dialog to save a PDF with the photos.
+
+## Try the planner
+
+1. From the home page, choose **Start my plan** or jump to a specific task. Every field is optional.
+2. Add incident details and up to eight JPG, PNG or WebP photos, up to 10 MB each. The planner keeps the draft in the current tab. Keep the original files.
+3. Enter a repair quote and the applicable deductible. A $1,670 quote with a $500 deductible leaves $1,170 above the deductible, assuming the full amount is covered and one deductible applies. The insurer determines payment.
+4. Follow the call checklist and write down answers. Save before navigating away. Text exports list filenames. Print or save a PDF to include the pictures.
+
+The planner does not analyze images, confirm coverage or submit claims. Community examples are fictional. Use synthetic data for demonstrations. The optional account pages use Firebase and cache profile details separately in the browser. Signing in does not save a plan.
+
+## Original hackathon work
 
 **May–August 2025 · State Farm Hackathon participant, June 2025**
 
-AutoClaim AI is a machine-learning-driven insurance intelligence platform that predicts post-accident claim payouts and actuarial risk levels from real-world crash data.
-It combines computer vision, loss modeling, and dynamic payout optimization to simulate how insurers assess and price claims in modern financial systems.
-
-## My contribution
-
 I fine-tuned a ResNet model in PyTorch on 200 annotated accident images. In our evaluation, it identified damaged vehicle components with 91% accuracy. I also built a GraphQL feed backed by DynamoDB that let reviewers filter 118 claims by type, cost and ZIP code.
 
-## Project features
+Those results describe the original hackathon work. This Next.js application does not include a deployed inference service or a working connection to that GraphQL feed.
 
-Risk Scoring Model (Python / PyTorch):
-Uses transfer learning to analyze vehicle damage in accident photos.
+## Local development
 
-Payout Optimization Engine:
-Implements a simplified actuarial risk function that adjusts payout estimates based on driver history, claim frequency, and regional risk coefficients.
+Use Node.js 24 and pnpm with the committed lockfile. Keep the server on loopback for local evaluation. The guest planner does not need an OpenAI key or Firebase account.
 
-Interactive Claims Dashboard (React + GraphQL):
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm exec tsc --noEmit
+node --experimental-test-coverage --test tests/plan.test.mjs
+pnpm build
+pnpm exec next start -H 127.0.0.1 -p 3000
+```
 
-Browse sample claims by risk tier, payout probability, and ZIP code.
+Open [the local app](http://127.0.0.1:3000). To run the browser suite in another terminal, make Playwright resolvable locally or via NODE_PATH and have Google Chrome installed. Run `node --test tests/browser.test.cjs`. Set AUTOCLAIM_URL for another port and SCREENSHOTS to an existing directory to capture test images.
 
-Filter and visualize claim trends to see how risk profiles impact expected payouts.
-
-Microservice Architecture (Node + Docker):
-
-Scalable containerized backend with Apollo GraphQL API and DynamoDB storage.
-
-Deployed with Firebase Authentication for secure user access.
-
-Actuarial Insights Visualization:
-React charts illustrate loss distribution, expected value curves, and regional risk heatmaps.
-
-🧰 Tech Stack
-Layer	Technologies
-Frontend	React JS, Tailwind CSS, Apollo Client
-Backend	Node JS, Express, Apollo GraphQL, DynamoDB
-AI Service	PyTorch, NumPy, Pandas, Flask API
-Infra / DevOps	Docker, Firebase Auth, AWS EC2 / Lambda
-Data	Annotated crash images and synthetic policy data
-🧮 Core Algorithm
-
-Image Processing: Extract damage regions via CNN transfer learning.
-
-Severity Prediction: Output damage score ∈ [0, 1].
-
-Risk Weighting: Adjust score with policyholder and geographic risk factors.
-
-Payout Computation: Apply expected loss model:
-
-Payout
-=
-Base_Limit
-×
-(
-1
-−
-𝑒
-−
-𝛼
-×
-RiskScore
-)
-Payout=Base_Limit×(1−e
-−α×RiskScore
-)
-
-Visualization Layer: Frontend renders risk tier and payout distribution graphs.
-
-🧑‍💻 Getting Started
-# Clone the repo
-git clone https://github.com/anishrw/AutoClaim-AI.git
-cd AutoClaim-AI
-
-# Backend
-cd server
-npm install
-npm start
-
-# Frontend
-cd ../client
-npm install
-npm run dev
-
-# AI Service
-cd ../model
-pip install -r requirements.txt
-python app.py
-
-
-Open http://localhost:5173 to view the dashboard.
-
-🔐 Environment Variables
-
-Create a .env file in each service:
-
-OPENAI_API_KEY=<your_key>
-DYNAMO_URI=<your_database_uri>
-FIREBASE_API_KEY=<firebase_key>
-
-
-(These are ignored by Git via .gitignore.)
-
-📊 Results Summary
-Metric	Value
-Damaged component identification accuracy	91%
-Avg. inference time	120 ms
-Coverage across risk tiers	98 %
-🧠 Financial Relevance
-
-AutoClaim AI demonstrates practical FinTech concepts:
-
-Actuarial risk modeling & loss distribution
-
-Claims automation & payout forecasting
-
-Data-driven underwriting intelligence
-
-Integration of AI with financial decision systems.
+See the [engineering report](docs/claim-planner.md) for implementation details, verification and release limitations.
