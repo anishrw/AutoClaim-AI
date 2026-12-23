@@ -1,12 +1,6 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { doc, getDoc } from "firebase/firestore"
-import { auth, db } from "@/lib/firebase"
-import { signInWithEmailAndPassword } from "firebase/auth"
-
-
-
 interface Vehicle {
   id: string
   make: string
@@ -49,50 +43,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
-  // Load user from localStorage on mount
+  // a broken cache shouldn’t block the guest planner
   useEffect(() => {
-    const savedUser = localStorage.getItem("autoclaim_user")
-    if (savedUser) {
-      const userData = JSON.parse(savedUser)
-      setUser(userData)
-      setIsLoggedIn(true)
+    try {
+      const saved = localStorage.getItem("autoclaim_user")
+      if (!saved) return
+      const cached = JSON.parse(saved)
+      if (cached?.id && Array.isArray(cached.vehicles)) {
+        setUser(cached)
+        setIsLoggedIn(true)
+      }
+    } catch {
+      return
     }
   }, [])
 
-
-
-const login = async (email: string, password: string): Promise<boolean> => {
-  try {
-    const cred = await signInWithEmailAndPassword(auth, email, password)
-    const firebaseUser = cred.user
-
-    // 🔥 Load full user profile from Firestore
-    const userDocRef = doc(db, "users", firebaseUser.uid)
-    const userSnap = await getDoc(userDocRef)
-
-    if (userSnap.exists()) {
-      const fullUserData = userSnap.data() as User
-
-      setUser(fullUserData) // ✅ now types match
+  const login = async (email: string, password: string): Promise<boolean> => {
+    try {
+      // skip firebase on the guest path
+      const [{ auth, db }, { signInWithEmailAndPassword }, { doc, getDoc }] = await Promise.all([
+        import("@/lib/firebase"), import("firebase/auth"), import("firebase/firestore"),
+      ])
+      const { user: account } = await signInWithEmailAndPassword(auth, email, password)
+      const profile = await getDoc(doc(db, "users", account.uid))
+      if (!profile.exists()) {
+        await auth.signOut()
+        return false
+      }
+      const data = profile.data() as User
+      setUser(data)
       setIsLoggedIn(true)
-      localStorage.setItem("autoclaim_user", JSON.stringify(fullUserData))
+      try {
+        localStorage.setItem("autoclaim_user", JSON.stringify(data))
+      } catch {
+        // session only in browsers with storage disabled
+      }
       return true
-    } else {
-      console.error("User document not found in Firestore")
+    } catch {
       return false
     }
-  } catch (err) {
-    console.error("Login error:", err)
-    return false
   }
-}
-
-  
 
   const logout = () => {
     setUser(null)
     setIsLoggedIn(false)
-    localStorage.removeItem("autoclaim_user")
+    void import("@/lib/firebase").then(({ auth }) => auth.signOut())
+    try {
+      localStorage.removeItem("autoclaim_user")
+    } catch {
+      // storage blocked
+    }
   }
 
   const updateUser = (userData: Partial<User>) => {
