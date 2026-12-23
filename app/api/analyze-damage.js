@@ -1,8 +1,6 @@
 import { OpenAI } from 'openai';
 
-const client = new OpenAI({
-  apiKey: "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", // Keep API key server-side only
-});
+const client = new OpenAI();
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

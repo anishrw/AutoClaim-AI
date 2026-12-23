@@ -2,17 +2,8 @@ import os
 import base64
 from openai import OpenAI
 
-# 1) Configure your key
-client = OpenAI(
-  api_key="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"
-)
-
-# 3) Build the prompt
-
-
-# NOTE:
-# in the XML prompt, see the XML format it outputs from Open AI
-# ask chatgpt how to parse it to get the information
+# key from the local environment
+client = OpenAI()
 
 xml_prompt = f"""
 You are an insurance claims AI. Analyze the attached image (supplied via image_url)
