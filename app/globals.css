@@ -92,3 +92,38 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+	.planner > header,
+	.planner main > :is(h1, p, nav),
+	.planner aside,
+	.planner section:not(#photos),
+	.planner #photos > :not(.previews),
+	.planner button {
+		display: none;
+	}
+
+	.planner,
+	.planner main,
+	.planner main > div,
+	.planner #photos {
+		display: block;
+		background: white;
+		color: black;
+		border: none;
+		box-shadow: none;
+		padding: 0;
+	}
+
+	.planner figure {
+		break-inside: avoid;
+	}
+
+	.planner .previews {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.planner figure img {
+		height: 12rem;
+	}
+}

@@ -9,7 +9,13 @@ export interface ClaimNotes {
 }
 
 export const emptyNotes: ClaimNotes = {
-	vehicle: "", date: "", location: "", incident: "", quote: "", deductible: "", call: "",
+	vehicle: "",
+	date: "",
+	location: "",
+	incident: "",
+	quote: "",
+	deductible: "",
+	call: "",
 }
 
 export const questions = [
@@ -52,15 +58,17 @@ export function report(notes: ClaimNotes, photos: string[], completed: string[])
 		"What happened: " + (notes.incident.trim() || "No notes"),
 		"",
 		"Photo checklist (originals kept separately):",
-		...photos.map(name => "- " + name),
+		...photos.map((name) => "- " + name),
 		"",
 		"Repair quote: " + (notes.quote.trim() || "Unknown"),
 		"Deductible: " + (notes.deductible.trim() || "Unknown"),
-		...(cost ? ["Within deductible: " + money(cost.share), "Above deductible: " + money(cost.above)] : []),
+		...(cost
+			? ["Within deductible: " + money(cost.share), "Above deductible: " + money(cost.above)]
+			: []),
 		"Assumes the full repair is covered and one deductible applies. Actual payment depends on your policy and insurer.",
 		"",
 		"Questions for my insurer",
-		...questions.map(q => (completed.includes(q) ? "[x] " : "[ ] ") + q),
+		...questions.map((q) => (completed.includes(q) ? "[x] " : "[ ] ") + q),
 		"Call notes: " + (notes.call.trim() || "None"),
 	].join("\n")
 }
