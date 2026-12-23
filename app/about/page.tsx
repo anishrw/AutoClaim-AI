@@ -9,8 +9,22 @@ export default function AboutPage() {
 				<h1 className="text-4xl font-bold">About AutoClaim</h1>
 				<p>
 					AutoClaim began as a project for the 2025 State Farm Hackathon. This independent prototype
-					helps you prepare for a conversation with your insurer. It cannot file a claim, evaluate
-					damage from a photo or confirm coverage.
+					helps you prepare for a conversation with your insurer. It cannot file a claim or confirm
+					coverage.
+				</p>
+				<h2 className="text-2xl font-bold">How does the photo check work?</h2>
+				<p>
+					The optional{" "}
+					<a
+						className="underline"
+						href="https://huggingface.co/sosa123454321/cekicin-damage-yolo11m-neg-onnx"
+					>
+						Çekicin YOLO11m detector
+					</a>{" "}
+					runs on your device. This noncommercial research preview can mistake reflections for
+					damage, miss damage and confuse parts. It cannot see behind panels. A driver confirms the
+					repair scope before seeing a published Austin-area range. No prices come from model
+					scores.
 				</p>
 				<h2 className="text-2xl font-bold">Where does my information go?</h2>
 				<p>

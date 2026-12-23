@@ -55,14 +55,14 @@ export function Photos({ files, update }: PhotoProps) {
 				else next.push(file)
 			}
 			setErrors(messages)
-			update(next)
+			if (next.length !== files.length) update(next)
 		},
 	})
 	return (
 		<>
 			<p>
 				Include a wide view, a close-up and a second angle if available. Keep your originals. Photos
-				stay in this tab and aren’t analyzed.
+				stay in this tab. Choose the optional AI check after adding photos.
 			</p>
 			<div
 				{...getRootProps({ role: "button", "aria-label": "Add photos" })}

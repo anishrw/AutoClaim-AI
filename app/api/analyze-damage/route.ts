@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server"
 
 export function POST() {
-	// no photo processing until a real assessor is connected
+	// local inference only, no server uploads
 	return NextResponse.json(
-		{ error: "Photo analysis is unavailable. Use /scanner to compare a written quote." },
+		{ error: "Server photo uploads are unavailable. Use the on-device damage check at /scanner#photos." },
 		{ status: 410 },
 	)
 }

@@ -19,7 +19,10 @@ for (const name of ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.wasm", "ort-wasm
 // pinned weights, fetched once before serving any photos
 const cached = await readFile(path).catch(() => null)
 if (!cached || !valid(cached)) {
-	const response = await fetch("https://huggingface.co/" + model + "/resolve/" + revision + "/model_quant.onnx", {signal:AbortSignal.timeout(120000)})
+	const response = await fetch(
+		"https://huggingface.co/" + model + "/resolve/" + revision + "/model_quant.onnx",
+		{ signal: AbortSignal.timeout(120000) },
+	)
 	if (!response.ok) throw Error("Model download failed: " + response.status)
 	const bytes = new Uint8Array(await response.arrayBuffer())
 	if (!valid(bytes)) throw Error("Unexpected model checksum")

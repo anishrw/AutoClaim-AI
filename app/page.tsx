@@ -14,8 +14,8 @@ const tasks = [
 	{
 		href: "photos",
 		icon: Camera,
-		title: "Organize photos",
-		text: "Review your pictures and make a list of the originals to keep.",
+		title: "Check damage with AI",
+		text: "Check photos on your device and review Austin-area repair ranges.",
 	},
 	{
 		href: "costs",
@@ -54,6 +54,12 @@ export default function HomePage() {
 									Start my plan <ArrowRight className="ml-3" size={18} />
 								</Link>
 							</Button>
+							<Link
+								className="inline-block mt-4 sm:ml-5 underline underline-offset-4"
+								href="/scanner#photos"
+							>
+								Check photos with AI
+							</Link>
 							<p className="text-sm text-slate-300 mt-4 flex gap-2 items-center">
 								<LockKeyhole size={15} />
 								No account required. No claim is submitted.

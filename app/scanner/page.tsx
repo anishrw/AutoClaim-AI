@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Camera, ClipboardList, Download, Phone, Receipt, LockKeyhole, Printer } from "lucide-react"
 import { Header } from "@/components/claims/header"
+import { Assessment } from "@/components/claims/assessment"
 import { Photos } from "@/components/claims/photos"
 import { Amount, Breakdown } from "@/components/claims/costs"
 import { Button } from "@/components/ui/button"
@@ -50,11 +51,19 @@ export default function ScannerPage() {
 	const [files, setFiles] = useState<File[]>([])
 	const [done, setDone] = useState<string[]>([])
 	const [revision, setRevision] = useState(0)
-	const summary = report(
-		notes,
-		files.map((file) => file.name),
-		done,
-	)
+	const [assessment, setAssessment] = useState("")
+	const [batch, setBatch] = useState(0)
+	function updatePhotos(next: React.SetStateAction<File[]>) {
+		setFiles(next)
+		setBatch((value) => value + 1)
+		setAssessment("")
+	}
+	const summary =
+		report(
+			notes,
+			files.map((file) => file.name),
+			done,
+		) + (assessment ? "\n\n" + assessment : "")
 	const dirty = files.length > 0 || done.length > 0 || Object.values(notes).some(Boolean)
 	const invalid = [notes.quote, notes.deductible].some((value) => value !== "" && cents(value) === null)
 
@@ -76,7 +85,7 @@ export default function ScannerPage() {
 	function clear() {
 		if (!window.confirm("Clear all notes, photos and checked questions from this tab?")) return
 		setNotes(emptyNotes)
-		setFiles([])
+		updatePhotos([])
 		setDone([])
 		setRevision((value) => value + 1)
 	}
@@ -148,7 +157,15 @@ export default function ScannerPage() {
 							</label>
 						</Section>
 						<Section index={1}>
-							<Photos key={revision} files={files} update={setFiles} />
+							<Photos key={revision} files={files} update={updatePhotos} />
+							{files.length > 0 && (
+								<Assessment
+									vehicle={notes.vehicle}
+									key={batch}
+									files={files}
+									onSummary={setAssessment}
+								/>
+							)}
 						</Section>
 						<Section index={2}>
 							<p>
