@@ -58,14 +58,17 @@ export function report(notes: ClaimNotes, photos: string[], completed: string[])
 		"What happened: " + (notes.incident.trim() || "No notes"),
 		"",
 		"Photo checklist (originals kept separately):",
-		...photos.map((name) => "- " + name),
+		...(photos.length ? photos.map((name) => "- " + name) : ["No photos selected"]),
 		"",
 		"Repair quote: " + (notes.quote.trim() || "Unknown"),
 		"Deductible: " + (notes.deductible.trim() || "Unknown"),
 		...(cost
-			? ["Within deductible: " + money(cost.share), "Above deductible: " + money(cost.above)]
+			? [
+					"Within deductible: " + money(cost.share),
+					"Above deductible: " + money(cost.above),
+					"Assumes the full repair is covered and one deductible applies. Actual payment depends on your policy and insurer.",
+				]
 			: []),
-		"Assumes the full repair is covered and one deductible applies. Actual payment depends on your policy and insurer.",
 		"",
 		"Questions for my insurer",
 		...questions.map((q) => (completed.includes(q) ? "[x] " : "[ ] ") + q),

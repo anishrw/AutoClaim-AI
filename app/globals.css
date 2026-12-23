@@ -94,6 +94,21 @@ body {
 }
 
 @media print {
+	.planner main {
+		margin: 0 auto;
+		width: 92%;
+	}
+
+	.planner pre {
+		padding: 1.5rem 0;
+		font-size: 11pt;
+	}
+
+	.planner pre::first-line {
+		font-weight: bold;
+		font-size: 14pt;
+	}
+
 	.planner > header,
 	.planner main > :is(h1, p, nav),
 	.planner aside,

@@ -66,8 +66,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop"],
-    description:
-      "Got rear-ended at a red light. AutoClaim estimated $1,200 but actual repair was $1,350. Still pretty accurate! Insurance covered most of it.",
+    description: "A driver was rear-ended at a red light. The final repair bill came in $150 above the initial quote.",
     timestamp: "2 hours ago",
     likes: 24,
     comments: 8,
@@ -97,8 +96,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=400&h=300&fit=crop"],
-    description:
-      "Small door ding from parking lot. AutoClaim was spot on with the estimate. Decided not to file since it was under my deductible.",
+    description: "A parking lot door ding cost less to repair than the example policy deductible.",
     timestamp: "5 hours ago",
     likes: 12,
     comments: 3,
@@ -128,8 +126,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&h=300&fit=crop"],
-    description:
-      "Caught in a hailstorm last week. Multiple dents on hood and roof. AutoClaim helped me understand the extent before talking to insurance.",
+    description: "A hailstorm left dents across the hood and roof. The final bill exceeded the first estimate.",
     timestamp: "1 day ago",
     likes: 45,
     comments: 15,
@@ -159,8 +156,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&h=300&fit=crop"],
-    description:
-      "T-bone accident at intersection. AutoClaim's AI detected structural damage that I missed. Saved me from potential safety issues.",
+    description: "A side impact at an intersection led to a repair inspection and a revised quote.",
     timestamp: "2 days ago",
     likes: 32,
     comments: 12,
@@ -190,8 +186,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=400&h=300&fit=crop"],
-    description:
-      "Fender bender in parking garage. AutoClaim's estimate was incredibly close to actual repair cost. Made insurance claim process smooth.",
+    description: "A parking garage collision led to a final bill below the original quote.",
     timestamp: "3 days ago",
     likes: 18,
     comments: 6,
@@ -221,8 +216,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop"],
-    description:
-      "Car was vandalized overnight. AutoClaim detected damage across multiple panels and paint work needed. Insurance covered most of it.",
+    description: "Overnight vandalism damaged multiple panels and required paint work.",
     timestamp: "4 days ago",
     likes: 28,
     comments: 9,
@@ -252,8 +246,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop"],
-    description:
-      "Shopping cart scratch in grocery store parking lot. AutoClaim helped me decide whether to file a claim or pay out of pocket.",
+    description: "A shopping cart scratched a parked car in a grocery store lot.",
     timestamp: "5 days ago",
     likes: 14,
     comments: 4,
@@ -283,8 +276,7 @@ const mockPosts: CommunityPost[] = [
       deductible: 500,
     },
     images: ["https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop"],
-    description:
-      "Hit from behind while stopped at traffic light. AutoClaim's analysis showed hidden damage that wasn't visible at first glance.",
+    description: "A rear-end collision at a traffic light led to a second repair estimate.",
     timestamp: "1 week ago",
     likes: 21,
     comments: 7,
@@ -343,19 +335,20 @@ export default function CommunityPage() {
           {/* Page Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2 text-white">Claim examples</h1>
-            <p className="text-gray-400">Fictional scenarios for practice. These numbers do not predict your costs or coverage.</p>
+            <p className="text-gray-200">Fictional scenarios for practice. These numbers do not predict your costs or coverage.</p>
           </div>
 
           {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
             <Input
+              aria-label="Search examples"
               placeholder="Search by vehicle, damage type, or description..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="flex-1 bg-black/40 text-white border-red-500/20"
             />
             <Select value={filter} onValueChange={setFilter}>
-              <SelectTrigger className="w-full sm:w-48 bg-black/40 text-white border-red-500/20 hover:bg-red-600">
+              <SelectTrigger aria-label="Filter examples" className="w-full sm:w-48 bg-black/40 text-white border-red-500/20 hover:bg-red-600">
                 <SelectValue placeholder="Filter posts" />
               </SelectTrigger>
               <SelectContent className="bg-black/40 text-white border-red-500/20">
@@ -435,7 +428,7 @@ export default function CommunityPage() {
                       </div>
                       <div>
                         <div className="text-gray-400">Payout</div>
-                        <div className="font-medium text-green-600">${post.costs.payout}</div>
+                        <div className="font-medium text-green-300">${post.costs.payout}</div>
                       </div>
                     </div>
                   </div>

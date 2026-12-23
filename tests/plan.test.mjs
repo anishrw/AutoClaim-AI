@@ -30,7 +30,23 @@ test("a partial report preserves notes without inventing a payment", () => {
 		"No claim submitted",
 	])
 		assert.ok(result.includes(part))
-	assert.doesNotMatch(result, /Above deductible/)
+	assert.doesNotMatch(result, /Above deductible|Assumes the full/)
+	assert.match(report(emptyNotes, [], []), /No photos selected/)
+	const filled = report(
+		{
+			...emptyNotes,
+			location: "Main St",
+			vehicle: "2020 Civic",
+			date: "2025-08-01",
+			incident: "Dent",
+			quote: "750",
+			deductible: "500",
+		},
+		["bumper.jpg"],
+		questions,
+	)
+	for (const part of ["Main St", "2020 Civic", "2025-08-01", "Dent", "Assumes the full"])
+		assert.ok(filled.includes(part))
 	assert.match(
 		report({ ...emptyNotes, quote: "700", deductible: "500" }, [], []),
 		/Above deductible: \$200.00/,
