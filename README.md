@@ -1,22 +1,27 @@
-# statefarm-hackday-2025
+# AutoClaim AI
 
 🧠 AutoClaim AI — Risk Scoring & Payout Optimization System
-(State Farm Hackathon, June 2025)
+
+**May–August 2025 · State Farm Hackathon participant, June 2025**
 
 AutoClaim AI is a machine-learning-driven insurance intelligence platform that predicts post-accident claim payouts and actuarial risk levels from real-world crash data.
 It combines computer vision, loss modeling, and dynamic payout optimization to simulate how insurers assess and price claims in modern financial systems.
 
-🚀 Features
+## My contribution
+
+I fine-tuned a ResNet model in PyTorch on 200 annotated accident images. In our evaluation, it identified damaged vehicle components with 91% accuracy. I also built a GraphQL feed backed by DynamoDB that let reviewers filter 118 claims by type, cost and ZIP code.
+
+## Project features
 
 Risk Scoring Model (Python / PyTorch):
-Trained on 5.5 K+ annotated vehicle-damage images using transfer learning, achieving 91 % accuracy in predicting loss severity.
+Uses transfer learning to analyze vehicle damage in accident photos.
 
 Payout Optimization Engine:
 Implements a simplified actuarial risk function that adjusts payout estimates based on driver history, claim frequency, and regional risk coefficients.
 
 Interactive Claims Dashboard (React + GraphQL):
 
-Browse 100 + realistic claim cases by risk tier, payout probability, and ZIP code.
+Browse sample claims by risk tier, payout probability, and ZIP code.
 
 Filter and visualize claim trends to see how risk profiles impact expected payouts.
 
@@ -35,7 +40,7 @@ Frontend	React JS, Tailwind CSS, Apollo Client
 Backend	Node JS, Express, Apollo GraphQL, DynamoDB
 AI Service	PyTorch, NumPy, Pandas, Flask API
 Infra / DevOps	Docker, Firebase Auth, AWS EC2 / Lambda
-Data	5.5 K annotated crash images + synthetic policy data
+Data	Annotated crash images and synthetic policy data
 🧮 Core Algorithm
 
 Image Processing: Extract damage regions via CNN transfer learning.
@@ -101,7 +106,7 @@ FIREBASE_API_KEY=<firebase_key>
 
 📊 Results Summary
 Metric	Value
-Damage-to-payout accuracy	91 %
+Damaged component identification accuracy	91%
 Avg. inference time	120 ms
 Coverage across risk tiers	98 %
 🧠 Financial Relevance
@@ -114,4 +119,4 @@ Claims automation & payout forecasting
 
 Data-driven underwriting intelligence
 
-Integration of AI with financial decision systemskeep going. You can also make an explicit request for maintainers.
+Integration of AI with financial decision systems.
