@@ -55,7 +55,7 @@ export default function HomePage() {
 								</Link>
 							</Button>
 							<Link
-								className="inline-block mt-4 sm:ml-5 underline underline-offset-4"
+								className="block w-fit mt-4 sm:inline-block sm:ml-5 underline underline-offset-4"
 								href="/scanner#photos"
 							>
 								Check photos with AI
