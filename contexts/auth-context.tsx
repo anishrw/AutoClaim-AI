@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from "
 import { doc, getDoc } from "firebase/firestore"
 import { auth, db } from "@/lib/firebase"
 import { signInWithEmailAndPassword } from "firebase/auth"
-import type { User as FirestoreUser } from "@/.next/types"
+
 
 
 interface Vehicle {
@@ -37,74 +37,13 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<boolean>
   logout: () => void
   updateUser: (userData: Partial<User>) => void
-  addVehicle: (vehicle: Omit<Vehicle, "id">) => void
+  addVehicle: (vehicle: Omit<Vehicle, "id" | "isDefault">) => void
   updateVehicle: (vehicleId: string, vehicleData: Partial<Vehicle>) => void
   deleteVehicle: (vehicleId: string) => void
   setDefaultVehicle: (vehicleId: string) => void
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
-
-// Mock user data
-const mockUsers = [
-  {
-    id: "1",
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@example.com",
-    password: "password123", // In real app, this would be hashed
-    phone: "(555) 123-4567",
-    address: "123 Main Street",
-    city: "Austin",
-    state: "TX",
-    zipCode: "78701",
-    avatar: "/placeholder.svg?height=100&width=100",
-    vehicles: [
-      {
-        id: "1",
-        make: "Toyota",
-        model: "Camry",
-        year: "2020",
-        mileage: "45000",
-        vin: "1HGBH41JXMN109186",
-        isDefault: true,
-      },
-      {
-        id: "2",
-        make: "Honda",
-        model: "Civic",
-        year: "2019",
-        mileage: "32000",
-        vin: "2HGFC2F59JH123456",
-        isDefault: false,
-      },
-    ],
-  },
-  {
-    id: "2",
-    firstName: "Jane",
-    lastName: "Smith",
-    email: "jane.smith@example.com",
-    password: "password123",
-    phone: "(555) 987-6543",
-    address: "456 Oak Avenue",
-    city: "Dallas",
-    state: "TX",
-    zipCode: "75201",
-    avatar: "/placeholder.svg?height=100&width=100",
-    vehicles: [
-      {
-        id: "3",
-        make: "BMW",
-        model: "X5",
-        year: "2021",
-        mileage: "25000",
-        vin: "WBXHT910X0L123456",
-        isDefault: true,
-      },
-    ],
-  },
-]
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -164,7 +103,7 @@ const login = async (email: string, password: string): Promise<boolean> => {
     }
   }
 
-  const addVehicle = (vehicleData: Omit<Vehicle, "id">) => {
+  const addVehicle = (vehicleData: Omit<Vehicle, "id" | "isDefault">) => {
     if (user) {
       const newVehicle: Vehicle = {
         ...vehicleData,
