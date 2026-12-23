@@ -1,5 +1,7 @@
 # Driver workflow review
 
+This review covers the original planner release. The [subsequent photo assessment](photo-assessment.md) adds optional on-device detection.
+
 ## What changed and why
 
 The scanner waited four seconds and showed preset dents and scratches. The photo count changed the displayed price, and a fixed message advised filing even when a deductible exceeded the estimate. The separate API also generated sample results. Neither path could establish what happened to a driver’s car.
